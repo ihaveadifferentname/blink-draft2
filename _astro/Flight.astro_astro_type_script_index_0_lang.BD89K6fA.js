@@ -56,12 +56,12 @@ void main(){
 }`,a=`${r}
 varying vec3 P, N; varying float W;
 void main(){
-  if(W>.5) discard;
+  if(W>.42) discard;
   vec3 g=ground(P.xz), n=normalize(N);
   float l=length(P-eye), near=exp(-l*.16);
   float tree=noise(P.xz*70.)*.6+noise(P.xz*150.)*.4, wood=smoothstep(.0,.03,g.g-g.b)*(1.-smoothstep(.12,.3,g.r));
   g*=mix(1.,.62+.76*tree,near*.8*wood);
-  n=normalize(n+vec3(noise(P.xz*60.)-.5,0.,noise(P.xz*60.+31.)-.5)*.5*near);
+  n=normalize(n+vec3(noise(P.xz*60.)-.5,0.,noise(P.xz*60.+31.)-.5)*.5*near*wood);
   float s=max(dot(n,normalize(sun+vec3(0.,.10,0.))),0.);
   vec3 c=g*(vec3(.40,.52,.74)*(.55+.45*n.y)*mix(1.,.62,dusk)+vec3(3.1,1.35,.42)*s*mix(1.,.75,dusk));
   float town=smoothstep(.16,.42,min(g.r,g.g))*step(.55,noise(P.xz*48.));
