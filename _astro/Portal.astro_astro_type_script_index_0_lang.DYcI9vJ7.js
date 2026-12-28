@@ -1,0 +1,1 @@
+var e=new IntersectionObserver(e=>e.forEach(e=>e.target.classList.toggle(`rest`,!e.isIntersecting)),{threshold:.45});document.querySelectorAll(`.portal`).forEach(t=>e.observe(t));
